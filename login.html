@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Autorobo Login</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+overflow:hidden;
+
+/* Animated gradient */
+
+background: linear-gradient(-45deg,#4a6cf7,#6a11cb,#00c6ff,#2575fc);
+background-size:400% 400%;
+animation:bg 8s ease infinite;
+}
+
+/* Background animation */
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating circles */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.2);
+animation:float 6s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+width:80px;height:80px;left:10%;top:20%;
+}
+
+.circle:nth-child(2){
+width:120px;height:120px;right:10%;top:60%;
+animation-delay:2s;
+}
+
+.circle:nth-child(3){
+width:60px;height:60px;left:50%;top:10%;
+animation-delay:4s;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-30px);}
+100%{transform:translateY(0);}
+}
+
+/* Login Box */
+
+.box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.8);
+background:white;
+padding:30px;
+border-radius:12px;
+width:300px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+opacity:0;
+animation:show 1.5s forwards;
+}
+
+/* Box animation */
+
+@keyframes show{
+to{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+/* Inputs */
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:10px;
+background:#4a6cf7;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#3451d1;
+}
+
+/* Logo */
+
+.logo{
+font-size:40px;
+margin-bottom:10px;
+}
+
+</style>
+
+<script>
+
+function login(){
+
+var u=document.getElementById("u").value;
+var p=document.getElementById("p").value;
+
+if(u=="admin" && p=="1234"){
+alert("Login Successful");
+window.location="loading.html";
+}else{
+alert("Invalid Username or Password");
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- Background animation circles -->
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<!-- Login Box -->
+<div class="box">
+
+<div class="logo">🤖</div>
+
+<h2>Autorobo Login</h2>
+
+<input type="text" id="u" placeholder="Username">
+<input type="password" id="p" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</body>
+</html>

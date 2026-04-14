@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Robot Status</title>
+
+<style>
+
+/* page fade */
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+opacity:0;
+transition:0.5s;
+
+/* background */
+background: linear-gradient(-45deg,#4a6cf7,#6a11cb,#00c6ff,#2575fc);
+background-size:400% 400%;
+animation:bg 8s ease infinite;
+}
+
+body.show{
+opacity:1;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h2{
+color:white;
+margin-top:20px;
+}
+
+/* form */
+
+form{
+background:white;
+padding:20px;
+width:300px;
+margin:20px auto;
+border-radius:10px;
+box-shadow:0 0 10px black;
+}
+
+input,select{
+width:90%;
+padding:8px;
+margin:10px;
+}
+
+/* container */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* card */
+
+.card{
+background:white;
+width:200px;
+margin:15px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px black;
+animation:pop 0.5s;
+}
+
+@keyframes pop{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* status */
+
+.status{
+padding:5px;
+color:white;
+border-radius:5px;
+margin:5px;
+}
+
+.working{background:green;}
+.idle{background:orange;}
+.error{background:red;}
+
+/* buttons */
+
+button{
+margin:5px;
+padding:6px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+background:#4a6cf7;
+color:white;
+}
+
+.delete{
+background:red;
+}
+
+/* back */
+
+.back{
+display:inline-block;
+margin:20px;
+padding:10px;
+background:#333;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
+
+</style>
+
+<script>
+
+/* ADD ROBOT */
+function addRobot(){
+
+var name=document.getElementById("name").value;
+var status=document.getElementById("status").value;
+
+var data={
+name:name,
+status:status
+};
+
+var list=JSON.parse(localStorage.getItem("robots")) || [];
+list.push(data);
+
+localStorage.setItem("robots", JSON.stringify(list));
+
+showRobots();
+
+}
+
+/* SHOW ROBOTS */
+function showRobots(){
+
+var container=document.getElementById("container");
+container.innerHTML="";
+
+var list=JSON.parse(localStorage.getItem("robots")) || [];
+
+list.forEach((r,index)=>{
+
+var card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<h3>${r.name}</h3>
+<div class="status ${r.status}">${r.status}</div>
+<button onclick="changeStatus(${index})">Change</button>
+<button class="delete" onclick="deleteRobot(${index})">Delete</button>
+`;
+
+container.appendChild(card);
+
+});
+
+}
+
+/* CHANGE STATUS */
+function changeStatus(index){
+
+var list=JSON.parse(localStorage.getItem("robots"));
+
+if(list[index].status=="working"){
+list[index].status="idle";
+}
+else if(list[index].status=="idle"){
+list[index].status="error";
+}
+else{
+list[index].status="working";
+}
+
+localStorage.setItem("robots", JSON.stringify(list));
+
+showRobots();
+
+}
+
+/* DELETE */
+function deleteRobot(index){
+
+var list=JSON.parse(localStorage.getItem("robots"));
+list.splice(index,1);
+
+localStorage.setItem("robots", JSON.stringify(list));
+
+showRobots();
+
+}
+
+/* PAGE LOAD */
+window.onload=function(){
+document.body.classList.add("show");
+showRobots();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Robot Status Tracking</h2>
+
+<!-- form -->
+
+<form onsubmit="event.preventDefault(); addRobot();">
+
+<input type="text" id="name" placeholder="Robot Name" required>
+
+<select id="status">
+<option value="working">Working</option>
+<option value="idle">Idle</option>
+<option value="error">Error</option>
+</select>
+
+<button type="submit">Add Robot</button>
+
+</form>
+
+<!-- cards -->
+
+<div class="container" id="container"></div>
+
+<a href="dashbord.html" class="back">Back to Dashboard</a>
+
+</body>
+</html>

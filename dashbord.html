@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Autorobo Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+display:flex;
+height:100vh;
+background:#0f172a;
+color:white;
+}
+
+/* sidebar */
+
+.sidebar{
+width:220px;
+background:#1e293b;
+padding-top:20px;
+position:fixed;
+height:100%;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#4a6cf7;
+}
+
+/* main content */
+
+.main{
+margin-left:220px;
+padding:20px;
+width:100%;
+}
+
+/* welcome */
+
+h1{
+margin-top:20px;
+}
+
+/* cards */
+
+.card{
+display:inline-block;
+background:#1e293b;
+padding:25px;
+margin:20px;
+border-radius:12px;
+width:200px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* glow */
+
+.card:hover{
+box-shadow:0 0 20px #4a6cf7;
+}
+
+</style>
+
+<script>
+
+/* typing */
+
+var text="WELCOME TO AUTOROBO SYSTEM 🚀";
+var i=0;
+
+function typeEffect(){
+if(i<text.length){
+document.getElementById("welcome").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeEffect,60);
+}
+}
+
+window.onload=function(){
+typeEffect();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+<h2>🤖 Autorobo</h2>
+
+<a href="dashbord.html">🏠 Dashboard</a>
+<a href="employee.html">👨‍💼 Employee</a>
+<a href="robot.html">🤖 Robot</a>
+<a href="logout.html">🚪 Logout</a>
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<h1 id="welcome"></h1>
+
+<div class="card">
+<h3>Employee Work</h3>
+<p>Manage employee tasks</p>
+</div>
+
+<div class="card">
+<h3>Robot Status</h3>
+<p>Track robot condition</p>
+</div>
+
+<div class="card">
+<h3>System Control</h3>
+<p>Monitor operations</p>
+</div>
+
+</div>
+
+</body>
+</html>

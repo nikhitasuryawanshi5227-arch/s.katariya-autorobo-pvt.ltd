@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Autorobo System</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+color:white;
+text-align:center;
+
+/* simple animated bg */
+background: linear-gradient(-45deg,#4a6cf7,#6a11cb,#00c6ff,#2575fc);
+background-size:400% 400%;
+animation:bg 8s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* logo */
+
+.logo{
+font-size:80px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* text */
+
+#text{
+font-size:28px;
+margin-top:20px;
+letter-spacing:2px;
+}
+
+/* fade */
+
+.fade{
+animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+to{opacity:0;}
+}
+
+</style>
+
+<script>
+
+var t="S.KATARIYA AUTOROBO SYSTEM";
+var i=0;
+
+function typing(){
+if(i<t.length){
+document.getElementById("text").innerHTML+=t.charAt(i);
+i++;
+setTimeout(typing,100);
+}
+}
+
+window.onload=function(){
+
+typing();
+
+/* fade + redirect */
+setTimeout(function(){
+document.body.classList.add("fade");
+
+setTimeout(function(){
+window.location="login.html";
+},1000);
+
+},3500);
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="logo">🤖</div>
+<div id="text"></div>
+
+</body>
+</html>

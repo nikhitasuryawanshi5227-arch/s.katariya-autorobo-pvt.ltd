@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loading Autorobo</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#0f172a;
+font-family:Arial;
+color:white;
+}
+
+/* Circle */
+
+.circle{
+width:150px;
+height:150px;
+border:4px solid rgba(255,255,255,0.3);
+border-radius:50%;
+position:relative;
+overflow:hidden;
+}
+
+/* Dot */
+
+.dot{
+width:14px;
+height:14px;
+background:#4a6cf7;
+border-radius:50%;
+position:absolute;
+top:50px;
+left:50px;
+}
+
+/* Text */
+
+.text{
+margin-top:20px;
+font-size:18px;
+}
+
+</style>
+
+<script>
+
+let x=50, y=50;
+let dx=2.5, dy=2.2;
+
+function move(){
+
+let dot=document.querySelector(".dot");
+
+// move
+x += dx;
+y += dy;
+
+// circle boundary check (simple box inside circle feel)
+if(x <= 0 || x >= 136){
+dx = -dx;
+}
+
+if(y <= 0 || y >= 136){
+dy = -dy;
+}
+
+// apply position
+dot.style.left = x + "px";
+dot.style.top = y + "px";
+
+// continuous loop (NO FREEZE)
+requestAnimationFrame(move);
+}
+
+window.onload=function(){
+move();
+};
+
+// redirect
+setTimeout(()=>{
+window.location="dashbord.html";
+},4000);
+
+</script>
+
+</head>
+
+<body>
+
+<div class="circle">
+<div class="dot"></div>
+</div>
+
+<div class="text">Loading Autorobo System...</div>
+
+</body>
+</html>

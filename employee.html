@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Work</title>
+
+<style>
+
+/* page */
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+opacity:0;
+transition:0.5s;
+background: linear-gradient(-45deg,#4a6cf7,#6a11cb,#00c6ff,#2575fc);
+background-size:400% 400%;
+animation:bg 8s ease infinite;
+}
+
+body.show{opacity:1;}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* form */
+
+form{
+background:white;
+padding:20px;
+width:320px;
+margin:20px auto;
+border-radius:10px;
+box-shadow:0 0 10px black;
+}
+
+input,select{
+width:90%;
+padding:8px;
+margin:8px;
+}
+
+/* button */
+
+button{
+padding:10px;
+background:#4a6cf7;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2f4bd1;
+}
+
+/* table */
+
+table{
+margin:20px auto;
+width:90%;
+background:white;
+border-collapse:collapse;
+border-radius:10px;
+overflow:hidden;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+th{
+background:#4a6cf7;
+color:white;
+}
+
+.delete{
+background:red;
+padding:5px;
+}
+
+/* back */
+
+.back{
+margin:20px;
+display:inline-block;
+padding:10px;
+background:#333;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
+
+/* toast */
+
+#toast{
+visibility:hidden;
+min-width:250px;
+background:#333;
+color:#fff;
+text-align:center;
+border-radius:8px;
+padding:12px;
+position:fixed;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+}
+
+#toast.show{
+visibility:visible;
+animation:fadein 0.5s, fadeout 0.5s 2s;
+}
+
+@keyframes fadein{
+from{bottom:0;opacity:0;}
+to{bottom:30px;opacity:1;}
+}
+
+@keyframes fadeout{
+from{opacity:1;}
+to{opacity:0;}
+}
+
+</style>
+
+<script>
+
+/* SAVE */
+function saveWork(){
+
+var btn=document.getElementById("saveBtn");
+
+/* loading */
+btn.innerHTML="Saving...";
+btn.disabled=true;
+
+setTimeout(function(){
+
+var name=document.getElementById("name").value;
+var id=document.getElementById("id").value;
+var work=document.getElementById("work").value;
+var date=document.getElementById("date").value;
+var start=document.getElementById("start").value;
+var end=document.getElementById("end").value;
+
+/* duration */
+var duration="";
+if(start && end){
+var s=new Date("1970-01-01T"+start);
+var e=new Date("1970-01-01T"+end);
+var diff=(e-s)/60000;
+duration=diff+" min";
+}
+
+var data={name,id,work,date,start,end,duration};
+
+var list=JSON.parse(localStorage.getItem("employees")) || [];
+list.push(data);
+
+localStorage.setItem("employees",JSON.stringify(list));
+
+showData();
+
+/* reset button */
+btn.innerHTML="Save";
+btn.disabled=false;
+
+/* toast */
+var t=document.getElementById("toast");
+t.className="show";
+
+setTimeout(()=>{t.className=t.className.replace("show","");},2000);
+
+},1000);
+
+}
+
+/* SHOW */
+function showData(){
+
+var table=document.getElementById("table");
+
+table.innerHTML=`
+<tr>
+<th>Name</th>
+<th>ID</th>
+<th>Work</th>
+<th>Date</th>
+<th>Start</th>
+<th>End</th>
+<th>Duration</th>
+<th>Action</th>
+</tr>
+`;
+
+var list=JSON.parse(localStorage.getItem("employees")) || [];
+
+list.forEach((e,index)=>{
+
+var row=table.insertRow();
+
+row.insertCell(0).innerHTML=e.name;
+row.insertCell(1).innerHTML=e.id;
+row.insertCell(2).innerHTML=e.work;
+row.insertCell(3).innerHTML=e.date;
+row.insertCell(4).innerHTML=e.start;
+row.insertCell(5).innerHTML=e.end;
+row.insertCell(6).innerHTML=e.duration;
+
+row.insertCell(7).innerHTML=
+`<button class="delete" onclick="deleteData(${index})">Delete</button>`;
+
+});
+
+}
+
+/* DELETE */
+function deleteData(index){
+
+var list=JSON.parse(localStorage.getItem("employees"));
+list.splice(index,1);
+
+localStorage.setItem("employees",JSON.stringify(list));
+
+showData();
+}
+
+/* LOAD */
+window.onload=function(){
+document.body.classList.add("show");
+showData();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h2 style="color:white;">Employee Work Tracking</h2>
+
+<form onsubmit="event.preventDefault(); saveWork();">
+
+<input type="text" id="name" placeholder="Employee Name" required>
+<input type="text" id="id" placeholder="Employee ID" required>
+
+<select id="work">
+<option>Robot Programming</option>
+<option>Robot Repair</option>
+<option>Machine Checking</option>
+</select>
+
+<input type="date" id="date" required>
+
+<label>Start Time</label>
+<input type="time" id="start">
+
+<label>End Time</label>
+<input type="time" id="end">
+
+<button type="submit" id="saveBtn">Save</button>
+
+</form>
+
+<table id="table"></table>
+
+<div id="toast">Data Saved Successfully</div>
+
+<a href="dashbord.html" class="back">Back</a>
+
+</body>
+</html>
